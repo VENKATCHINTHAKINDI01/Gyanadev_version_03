@@ -30,6 +30,13 @@ jobs:
         run: python -m compileall -q api auth db rag guru groq_client memory multilingual ingestion tests
 
       - name: Run tests
+        env:
+          SARVAM_API_KEY: "gsk_test_key_not_a_real_credential"
+          QDRANT_URL: "http://qdrant.invalid:6333"
+          QDRANT_API_KEY: "test-qdrant-key"
+          MONGODB_URI: "mongodb://mongo.invalid:27017"
+          JWT_SECRET_KEY: "test-jwt-secret-key-at-least-32-chars-long"
+          CORS_ORIGINS: "http://localhost:5173"
         run: python -m pytest tests/ -v
 
   frontend:
