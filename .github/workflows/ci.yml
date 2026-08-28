@@ -30,12 +30,7 @@ jobs:
         run: python -m compileall -q api auth db rag guru groq_client memory multilingual ingestion tests
 
       - name: Run tests
-        # tests/conftest.py sets fake-but-valid Settings() env vars itself
-        # (SARVAM_API_KEY/QDRANT_URL/QDRANT_API_KEY/MONGODB_URI/JWT_SECRET_KEY)
-        # via os.environ.setdefault — no real credentials or live services
-        # needed here, and every Mongo/Qdrant/Sarvam call is mocked at the
-        # client-method boundary in the test suite itself.
-        run: pytest tests/ -v
+        run: python -m pytest tests/ -v
 
   frontend:
     runs-on: ubuntu-latest
