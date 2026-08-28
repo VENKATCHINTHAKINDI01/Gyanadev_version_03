@@ -1,0 +1,120 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+.venv
+env/
+ENV/
+genv/
+denv/
+
+# ── Secrets ────────────────────────────────────────────────────────
+# `.env` alone does NOT cover .env.local, .env.backup, .env.bak etc. A
+# backup of a secrets file is still a secrets file — this repo's own live
+# credentials briefly sat in a `.env.backup_*` that the old pattern missed.
+.env
+.env.*
+!.env.example
+!.env_1.example
+*.pem
+*.key
+!**/*.key.example
+credentials.json
+service-account*.json
+
+
+# Pytest & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+
+# Frontend (Node / React / Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/.npm/
+frontend/.vite/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.eslintcache
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Project data & derived artifacts ───────────────────────────────
+*.db
+*.sqlite3
+data/*.json
+data/*.csv
+!data/.keep
+
+# Embedding checkpoint: a local record of which chunk_ids were already
+# embedded. Derived state, and it MUST be deleted whenever points are removed
+# from Qdrant or re-ingest silently no-ops ("All chunks already embedded").
+data/checkpoints/
+
+# BM25 index cache — pickled, ~95MB, rebuilt from Qdrant on startup and keyed
+# by corpus size so it self-invalidates after a re-ingest. Never commit.
+data/.cache/
+
+# NOTE: `data/sources/` (~19MB of public-domain scripture) is deliberately NOT
+# ignored. It is regenerable via `python scripts/prepare_data.py --all`, but
+# that depends on Project Gutenberg plus two third-party GitHub datasets
+# staying available — and one is community-maintained. This checked-in copy is
+# the verified-good corpus (18 parvas, 7 kandas, 700 Gita verses). Losing it
+# would mean re-deriving and re-validating from scratch. Add it here only if
+# you have another durable copy.
+
+# Local one-off maintenance scripts (not part of the documented pipeline)
+scripts/reset_and_reingest.py
+scripts/reingest_only.py
+
+# ── Python tooling caches ──────────────────────────────────────────
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ── Frontend (extra) ───────────────────────────────────────────────
+frontend/coverage/
+frontend/.turbo/
+frontend/*.local
+
+# ── Model / ML caches ──────────────────────────────────────────────
+# sentence-transformers downloads all-MiniLM-L6-v2 (~90MB) on first use
+.cache/huggingface/
+models/
+
+# ── Logs & runtime ─────────────────────────────────────────────────
+*.log
+logs/
+*.pid

@@ -1,0 +1,158 @@
+/**
+ * Design tokens for GyanaDev "Bright & Playful 3D Cosmic Sanctuary".
+ * Ages 6-15 audience: warm, radiant, high-contrast, culturally rooted
+ * (saffron/peacock/marigold/lotus/gold) with 3D depth, glassmorphism, and fluid physics.
+ */
+export default {
+  content: ["./index.html", "./src/**/*.{ts,tsx}"],
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        saffron: {
+          50: "#FFF4E6",
+          100: "#FFE4C2",
+          200: "#FFCE94",
+          300: "#FFB35F",
+          400: "#FF9A3C",
+          500: "#FF7A1A",
+          600: "#F2600A",
+          700: "#C94E08",
+          800: "#9E3E08",
+          900: "#7A310A",
+        },
+        peacock: {
+          50: "#E6FBFA",
+          100: "#C0F5F2",
+          200: "#8FEAE6",
+          300: "#57D8D3",
+          400: "#2CC0BC",
+          500: "#0FA6A2",
+          600: "#0B8683",
+          700: "#0A6B69",
+          800: "#0A5453",
+          900: "#0A4443",
+        },
+        marigold: {
+          50: "#FFFBEA",
+          100: "#FFF3C2",
+          200: "#FFE68A",
+          300: "#FFD84D",
+          400: "#FFC61F",
+          500: "#FFB800",
+          600: "#E0A000",
+          700: "#B37D00",
+          800: "#8C6200",
+          900: "#6B4B00",
+        },
+        leaf: {
+          50: "#EBFBF0",
+          100: "#CFF3DA",
+          200: "#9EE6B4",
+          300: "#72D892",
+          400: "#5CC97F",
+          500: "#3FAE5C",
+          600: "#2F8D48",
+          700: "#26703A",
+        },
+        coral: {
+          50: "#FFECEA",
+          100: "#FFD2CC",
+          200: "#FFA89E",
+          300: "#FF8A7D",
+          400: "#FF6E5E",
+          500: "#F0554B",
+          600: "#D33F36",
+          700: "#A8302A",
+        },
+        ink: {
+          50: "#F8F5FA",
+          100: "#EFEAF2",
+          200: "#D9D2DE",
+          300: "#B4A8BC",
+          400: "#877C8E",
+          500: "#6C6074",
+          600: "#5B4F63",
+          700: "#3F3347",
+          800: "#2E2436",
+          900: "#1E1627",
+        },
+        cream: {
+          DEFAULT: "#FFF9F0",
+          50: "#FFFFFF",
+          100: "#FFF4E3",
+          200: "#FFEAC8",
+          300: "#FFDCAC",
+        },
+        gold: {
+          100: "#FFFBEB",
+          200: "#FEF3C7",
+          300: "#FDE68A",
+          400: "#FCD34D",
+          500: "#F59E0B",
+          600: "#D97706",
+          700: "#B45309",
+        },
+      },
+      fontFamily: {
+        heading: ['"Baloo 2"', "ui-rounded", "system-ui", "sans-serif"],
+        body: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+      },
+      borderRadius: {
+        xl: "1.25rem",
+        "2xl": "1.75rem",
+        "3xl": "2.25rem",
+        "4xl": "3rem",
+        pill: "999px",
+      },
+      boxShadow: {
+        soft: "0 8px 30px rgba(30, 22, 39, 0.06)",
+        softHover: "0 20px 40px rgba(30, 22, 39, 0.12)",
+        glowSaffron: "0 0 25px rgba(255, 122, 26, 0.35)",
+        glowPeacock: "0 0 25px rgba(15, 166, 162, 0.35)",
+        glowGold: "0 0 30px rgba(255, 184, 0, 0.45)",
+        glass: "0 8px 32px 0 rgba(31, 38, 135, 0.08)",
+        glassStrong: "0 12px 40px 0 rgba(31, 38, 135, 0.15)",
+        card3d: "0 20px 50px -10px rgba(30, 22, 39, 0.15), 0 10px 20px -5px rgba(0, 0, 0, 0.04)",
+      },
+      keyframes: {
+        bounceDot: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-8px)" },
+        },
+        softPulse: {
+          "0%, 100%": { opacity: 0.6, transform: "scale(0.98)" },
+          "50%": { opacity: 1, transform: "scale(1.02)" },
+        },
+        popIn: {
+          "0%": { transform: "scale(0.88)", opacity: 0 },
+          "100%": { transform: "scale(1)", opacity: 1 },
+        },
+        floatSlow: {
+          "0%, 100%": { transform: "translateY(0px) rotate(0deg)" },
+          "50%": { transform: "translateY(-10px) rotate(2deg)" },
+        },
+        shimmer: {
+          "100%": { transform: "translateX(100%)" },
+        },
+        spinSlow: {
+          "0%": { transform: "rotate(0deg)" },
+          "100%": { transform: "rotate(360deg)" },
+        },
+        pulseGlow: {
+          "0%, 100%": { filter: "drop-shadow(0 0 8px rgba(255, 184, 0, 0.4))" },
+          "50%": { filter: "drop-shadow(0 0 20px rgba(255, 184, 0, 0.8))" },
+        },
+      },
+      animation: {
+        bounceDot: "bounceDot 1.2s infinite ease-in-out",
+        softPulse: "softPulse 2s infinite ease-in-out",
+        popIn: "popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
+        floatSlow: "floatSlow 4s ease-in-out infinite",
+        spinSlow: "spinSlow 20s linear infinite",
+        pulseGlow: "pulseGlow 2.5s ease-in-out infinite",
+      },
+    },
+  },
+  plugins: [],
+};
