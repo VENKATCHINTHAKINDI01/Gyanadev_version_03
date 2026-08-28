@@ -35,8 +35,12 @@ denv/
 # credentials briefly sat in a `.env.backup_*` that the old pattern missed.
 .env
 .env.*
+backend/.env
+backend/.env.*
 !.env.example
 !.env_1.example
+!backend/.env.example
+!backend/.env_1.example
 *.pem
 *.key
 !**/*.key.example
@@ -46,8 +50,11 @@ service-account*.json
 
 # Pytest & Coverage
 .pytest_cache/
+backend/.pytest_cache/
 .coverage
+backend/.coverage
 htmlcov/
+backend/htmlcov/
 .tox/
 nosetests.xml
 coverage.xml
@@ -74,20 +81,20 @@ Thumbs.db
 # ── Project data & derived artifacts ───────────────────────────────
 *.db
 *.sqlite3
-data/*.json
-data/*.csv
-!data/.keep
+**/data/*.json
+**/data/*.csv
+!**/data/.keep
 
 # Embedding checkpoint: a local record of which chunk_ids were already
 # embedded. Derived state, and it MUST be deleted whenever points are removed
 # from Qdrant or re-ingest silently no-ops ("All chunks already embedded").
-data/checkpoints/
+**/data/checkpoints/
 
 # BM25 index cache — pickled, ~95MB, rebuilt from Qdrant on startup and keyed
 # by corpus size so it self-invalidates after a re-ingest. Never commit.
-data/.cache/
+**/data/.cache/
 
-# NOTE: `data/sources/` (~19MB of public-domain scripture) is deliberately NOT
+# NOTE: `backend/data/sources/` (~19MB of public-domain scripture) is deliberately NOT
 # ignored. It is regenerable via `python scripts/prepare_data.py --all`, but
 # that depends on Project Gutenberg plus two third-party GitHub datasets
 # staying available — and one is community-maintained. This checked-in copy is
@@ -96,8 +103,8 @@ data/.cache/
 # you have another durable copy.
 
 # Local one-off maintenance scripts (not part of the documented pipeline)
-scripts/reset_and_reingest.py
-scripts/reingest_only.py
+**/scripts/reset_and_reingest.py
+**/scripts/reingest_only.py
 
 # ── Python tooling caches ──────────────────────────────────────────
 .mypy_cache/

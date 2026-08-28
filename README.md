@@ -124,7 +124,8 @@ full answer ~8–9 s · repeat question ~0.4 s (cached).
 Sarvam AI, Qdrant Cloud, and MongoDB Atlas.
 
 ```bash
-# 1. Backend deps
+# 1. Backend setup
+cd backend
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
@@ -140,8 +141,8 @@ cp .env_1.example .env      # then fill in real values — see Configuration
 # 5. Run the API
 .venv/bin/python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
 
-# 6. Run the frontend (separate terminal)
-cd frontend && npm install && npm run dev
+# 6. Run the frontend (separate terminal from repo root)
+cd ../frontend && npm install && npm run dev
 ```
 
 Open **http://localhost:3000**. Check health at `http://127.0.0.1:8000/ready`; interactive API
