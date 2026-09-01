@@ -20,21 +20,22 @@ drawn from public-domain scripture and cited to chapter and verse.**
 ## Table of contents
 
 1. [What this is](#what-this-is)
-2. [How it works](#how-it-works)
-3. [Tech stack](#tech-stack)
-4. [Quick start](#quick-start)
-5. [Configuration](#configuration)
-6. [The corpus](#the-corpus)
-7. [Retrieval pipeline](#retrieval-pipeline)
-8. [Safety & grounding](#safety--grounding)
-9. [Multilingual & voice](#multilingual--voice)
-10. [API reference](#api-reference)
-11. [Frontend](#frontend)
-12. [Project layout](#project-layout)
-13. [Testing](#testing)
-14. [Operations](#operations)
-15. [Known limitations](#known-limitations)
-16. [Documentation map](#documentation-map)
+2. [Screenshots](#screenshots)
+3. [How it works](#how-it-works)
+4. [Tech stack](#tech-stack)
+5. [Quick start](#quick-start)
+6. [Configuration](#configuration)
+7. [The corpus](#the-corpus)
+8. [Retrieval pipeline](#retrieval-pipeline)
+9. [Safety & grounding](#safety--grounding)
+10. [Multilingual & voice](#multilingual--voice)
+11. [API reference](#api-reference)
+12. [Frontend](#frontend)
+13. [Project layout](#project-layout)
+14. [Testing](#testing)
+15. [Operations](#operations)
+16. [Known limitations](#known-limitations)
+17. [Documentation map](#documentation-map)
 
 ---
 
@@ -61,6 +62,30 @@ from a verified corpus of public-domain translations. It does not answer from mo
 | Quiz mode generated from indexed verses | ✅ |
 | Badges and a read-only parent summary | ✅ |
 | Scope guard, faithfulness check, rate limiting | ✅ |
+
+---
+
+## Screenshots
+
+### 📊 Student Dashboard
+Personalised welcome, divine attributes (knowledge, enthusiasm, pronunciation scores), and scripture exploration.
+
+![Student Dashboard](screenshots/dashboard_welcome.png)
+
+### 💬 Guruji's Study — English
+Grounded Q&A with the AI Guru. Here, a child asks *"Why did Arjuna hesitate on Kurukshetra?"* and receives a warm, scripture-backed answer.
+
+![English Chat — Arjuna's Hesitation](screenshots/chat_english_arjuna.png)
+
+### 🌐 Multilingual — Telugu
+The same Guru answers natively in Telugu with verse citations and Listen/Copy actions — no translation layer.
+
+![Telugu Chat — Abhimanyu](screenshots/chat_telugu_abhimanyu.png)
+
+### 👨‍👩‍👧 Parent Summary
+Read-only analytics dashboard showing the child's study streak, interactive sessions, pedagogical level, and competency scores.
+
+![Parent Summary](screenshots/parent_summary.png)
 
 ---
 
